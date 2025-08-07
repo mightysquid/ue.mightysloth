@@ -189,7 +189,6 @@ const ThreeScene = ({ showText = true, interactive = true, className = "" }) => 
               color="#448aff"
               anchorX="center"
               anchorY="middle"
-              font="/fonts/inter-bold.woff"
               maxWidth={10}
               textAlign="center"
             >
