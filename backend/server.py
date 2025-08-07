@@ -97,6 +97,12 @@ class Token(BaseModel):
     token_type: str
 
 # Helper functions
+def clean_mongo_doc(doc):
+    """Remove MongoDB ObjectId from document"""
+    if doc and '_id' in doc:
+        del doc['_id']
+    return doc
+
 def verify_password(plain_password, hashed_password):
     return pwd_context.verify(plain_password, hashed_password)
 
