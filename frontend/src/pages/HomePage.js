@@ -231,11 +231,16 @@ const HomePage = () => {
       <section className="ue-section bg-gradient-to-r from-ue-dark-gray to-ue-gray">
         <div className="ue-container">
           <div className="ue-grid ue-grid-4">
-            {stats.map((stat, index) => (
+            {[
+              { icon: <Code size={32} />, number: '50+', label: 'Projects Completed' },
+              { icon: <Users size={32} />, number: '1000+', label: 'Happy Users' },
+              { icon: <Star size={32} />, number: '4.9', label: 'Average Rating' },
+              { icon: <Trophy size={32} />, number: '10+', label: 'Awards Won' },
+            ].map((stat, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
-                animate={heroInView ? { opacity: 1, y: 0 } : {}}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="text-center"
               >
