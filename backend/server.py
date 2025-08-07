@@ -204,7 +204,7 @@ async def delete_blog_post(post_id: str, current_user: dict = Depends(get_curren
 async def get_fab_plugins():
     plugins = []
     async for plugin in db.fab_plugins.find().sort("created_at", -1):
-        plugins.append(plugin)
+        plugins.append(clean_mongo_doc(plugin))
     return plugins
 
 @app.get("/api/fab/plugins/{plugin_id}")
@@ -212,19 +212,19 @@ async def get_fab_plugin(plugin_id: str):
     plugin = await db.fab_plugins.find_one({"id": plugin_id})
     if not plugin:
         raise HTTPException(status_code=404, detail="FAB plugin not found")
-    return plugin
+    return clean_mongo_doc(plugin)
 
 @app.post("/api/fab/plugins")
 async def create_fab_plugin(plugin: FABPlugin, current_user: dict = Depends(get_current_user)):
     plugin_dict = plugin.dict()
     await db.fab_plugins.insert_one(plugin_dict)
-    return plugin_dict
+    return clean_mongo_doc(plugin_dict)
 
 @app.put("/api/fab/plugins/{plugin_id}")
 async def update_fab_plugin(plugin_id: str, plugin: FABPlugin, current_user: dict = Depends(get_current_user)):
     plugin_dict = plugin.dict()
     await db.fab_plugins.update_one({"id": plugin_id}, {"$set": plugin_dict})
-    return plugin_dict
+    return clean_mongo_doc(plugin_dict)
 
 @app.delete("/api/fab/plugins/{plugin_id}")
 async def delete_fab_plugin(plugin_id: str, current_user: dict = Depends(get_current_user)):
