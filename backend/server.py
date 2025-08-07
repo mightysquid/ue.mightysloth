@@ -169,7 +169,7 @@ async def get_blog_posts(published_only: bool = True):
     filter_query = {"published": True} if published_only else {}
     posts = []
     async for post in db.blog_posts.find(filter_query).sort("created_at", -1):
-        posts.append(post)
+        posts.append(clean_mongo_doc(post))
     return posts
 
 @app.get("/api/blog/posts/{post_id}")
@@ -177,20 +177,20 @@ async def get_blog_post(post_id: str):
     post = await db.blog_posts.find_one({"id": post_id})
     if not post:
         raise HTTPException(status_code=404, detail="Blog post not found")
-    return post
+    return clean_mongo_doc(post)
 
 @app.post("/api/blog/posts")
 async def create_blog_post(post: BlogPost, current_user: dict = Depends(get_current_user)):
     post_dict = post.dict()
     await db.blog_posts.insert_one(post_dict)
-    return post_dict
+    return clean_mongo_doc(post_dict)
 
 @app.put("/api/blog/posts/{post_id}")
 async def update_blog_post(post_id: str, post: BlogPost, current_user: dict = Depends(get_current_user)):
     post_dict = post.dict()
     post_dict["updated_at"] = datetime.utcnow()
     await db.blog_posts.update_one({"id": post_id}, {"$set": post_dict})
-    return post_dict
+    return clean_mongo_doc(post_dict)
 
 @app.delete("/api/blog/posts/{post_id}")
 async def delete_blog_post(post_id: str, current_user: dict = Depends(get_current_user)):
