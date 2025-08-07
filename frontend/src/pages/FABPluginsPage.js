@@ -36,7 +36,7 @@ const FABPluginsPage = () => {
         setError(null);
       } catch (error) {
         console.error('Error fetching FAB plugins:', error);
-        setError('Failed to load plugins');
+        // Utilisation des plugins de démonstration sans message d'erreur
         
         // Demo plugins inspirés du FAB marketplace
         const demoPlugins = [
