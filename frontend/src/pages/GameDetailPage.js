@@ -342,7 +342,19 @@ The game is planned for release in late 2024, with early access beginning in mid
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <ThreeScene showText={false} />
+            {/* <ThreeScene showText={false} /> */}
+            <div className="three-scene-placeholder" style={{
+              height: '300px',
+              background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
+              borderRadius: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#448aff',
+              fontSize: '16px'
+            }}>
+              3D Scene (Temporarily Disabled)
+            </div>
           </motion.div>
         </div>
       </section>
