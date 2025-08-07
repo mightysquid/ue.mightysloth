@@ -266,16 +266,6 @@ const FABPluginsPage = () => {
         </div>
       </section>
 
-      {/* Error Message */}
-      {error && (
-        <div className="ue-container mb-8">
-          <div className="bg-yellow-900/20 border border-yellow-600/30 rounded-lg p-4 text-center text-yellow-400">
-            <p>{error}</p>
-            <p className="text-sm mt-2">Showing demo content for now</p>
-          </div>
-        </div>
-      )}
-
       {/* Plugins Grid */}
       <section className="ue-section pt-0">
         <div className="ue-container">
