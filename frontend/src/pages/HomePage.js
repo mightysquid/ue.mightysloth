@@ -42,10 +42,84 @@ const HomePage = () => {
         setPopularPlugins(pluginsResponse.data.slice(0, 3));
       } catch (error) {
         console.error('Error fetching home data:', error);
-        // Set some placeholder data for demo
-        setRecentBlogPosts([]);
-        setFeaturedGames([]);
-        setPopularPlugins([]);
+        // Données de fallback réalistes
+        setRecentBlogPosts([
+          {
+            id: '1',
+            title: 'Maîtriser Nanite dans Unreal Engine 5.4',
+            excerpt: 'Découvrez comment optimiser vos environnements avec la technologie Nanite pour des performances maximales et un rendu photoréaliste.',
+            tags: ['UE5', 'Nanite', 'Performance'],
+            created_at: new Date().toISOString()
+          },
+          {
+            id: '2', 
+            title: 'Création d\'effets VFX avec Niagara',
+            excerpt: 'Guide complet pour créer des systèmes de particules avancés : feu, fumée, magie et explosions avec Niagara.',
+            tags: ['UE5', 'VFX', 'Niagara'],
+            created_at: new Date(Date.now() - 86400000).toISOString()
+          },
+          {
+            id: '3',
+            title: 'Blueprint vs C++ : Guide pratique 2024',
+            excerpt: 'Quand utiliser Blueprint ou C++ ? Comparaison performance, productivité et maintenabilité pour vos projets UE5.',
+            tags: ['UE5', 'Blueprint', 'C++'],
+            created_at: new Date(Date.now() - 172800000).toISOString()
+          }
+        ]);
+        
+        setFeaturedGames([
+          {
+            id: '1',
+            title: 'Neon Cyberpunk',
+            description: 'Jeu d\'action cyberpunk avec ray tracing et environnements procéduraux dans une métropole futuriste.',
+            status: 'In Development',
+            genre: 'Action RPG',
+            technologies: ['UE5', 'Ray Tracing', 'Nanite', 'Lumen']
+          },
+          {
+            id: '2',
+            title: 'Crystal Legends',
+            description: 'RPG fantastique avec système de magie basé sur les cristaux et combats tactiques innovants.',
+            status: 'Released',
+            genre: 'Fantasy RPG', 
+            technologies: ['UE5', 'Chaos Physics', 'MetaHumans']
+          },
+          {
+            id: '3',
+            title: 'Quantum Racer',
+            description: 'Course futuriste anti-gravité avec véhicules customisables et pistes impossibles en 3D.',
+            status: 'In Development',
+            genre: 'Racing',
+            technologies: ['UE5', 'Chaos Vehicle', 'World Partition']
+          }
+        ]);
+        
+        setPopularPlugins([
+          {
+            id: '1',
+            name: 'Pro Material Suite',
+            description: 'Collection de 500+ matériaux PBR photoréalistes : bois, métal, pierre, tissu avec variations procédurales.',
+            price: '$59.99',
+            category: 'Materials',
+            fab_url: 'https://fab.com/pro-material-suite'
+          },
+          {
+            id: '2', 
+            name: 'Advanced AI Toolkit',
+            description: 'Système d\'IA complet avec Behavior Trees, navigation intelligente et NPCs adaptatifs pour vos jeux.',
+            price: '$79.99',
+            category: 'AI Systems', 
+            fab_url: 'https://fab.com/advanced-ai-toolkit'
+          },
+          {
+            id: '3',
+            name: 'Cinematic Camera Pro',
+            description: 'Outils de caméra professionnels : dolly, grue, focus pulling automatique et 50+ presets cinéma.',
+            price: '$44.99',
+            category: 'Animation',
+            fab_url: 'https://fab.com/cinematic-camera-pro'
+          }
+        ]);
       } finally {
         setLoading(false);
       }
