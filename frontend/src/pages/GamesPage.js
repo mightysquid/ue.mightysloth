@@ -38,7 +38,7 @@ const GamesPage = () => {
         setError(null);
       } catch (error) {
         console.error('Error fetching games:', error);
-        setError('Failed to load games');
+        // Utilisation des jeux de démonstration sans message d'erreur
         
         // Demo jeux inspirés des tendances actuelles
         const demoGames = [
