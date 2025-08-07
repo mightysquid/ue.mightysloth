@@ -27,7 +27,7 @@ const BlogPage = () => {
         setError(null);
       } catch (error) {
         console.error('Error fetching blog posts:', error);
-        setError('Failed to load blog posts');
+        // Utilisation des données de démonstration sans message d'erreur
         // Demo posts inspirés du web UE5
         const demoPosts = [
           {
