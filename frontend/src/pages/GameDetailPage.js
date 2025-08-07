@@ -15,7 +15,7 @@ import {
   Video,
   Layers
 } from 'lucide-react';
-import ThreeScene from '../components/ThreeScene';
+// import ThreeScene from '../components/ThreeScene';
 import axios from 'axios';
 
 const GameDetailPage = () => {
