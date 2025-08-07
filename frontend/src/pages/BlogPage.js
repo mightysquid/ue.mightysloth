@@ -28,39 +28,61 @@ const BlogPage = () => {
       } catch (error) {
         console.error('Error fetching blog posts:', error);
         setError('Failed to load blog posts');
-        // Set demo data for showcase
+        // Demo posts inspirés du web UE5
         const demoPosts = [
           {
             id: '1',
-            title: 'Getting Started with Unreal Engine 5 Blueprints',
-            excerpt: 'Learn the basics of visual scripting in UE5 and create your first interactive blueprint system.',
-            content: 'Full content here...',
+            title: 'Débuter avec Lumen et l\'éclairage global dans UE5',
+            excerpt: 'Guide complet pour maîtriser Lumen, le système d\'éclairage global révolutionnaire d\'Unreal Engine 5 pour des environnements photoréalistes.',
+            content: 'Contenu détaillé sur Lumen...',
             featured_image: null,
-            tags: ['UE5', 'Blueprints', 'Tutorial'],
+            tags: ['UE5', 'Lumen', 'Lighting', 'Tutorial'],
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
             published: true
           },
           {
             id: '2',
-            title: 'Advanced Lighting Techniques in UE5',
-            excerpt: 'Master dynamic lighting, global illumination, and create stunning visual effects.',
-            content: 'Full content here...',
+            title: 'Optimisation des performances pour le développement mobile UE5',
+            excerpt: 'Techniques avancées pour optimiser vos jeux Unreal Engine 5 sur iOS et Android : from 60fps to battle-tested performance.',
+            content: 'Guide d\'optimisation mobile...',
             featured_image: null,
-            tags: ['UE5', 'Lighting', 'Graphics'],
+            tags: ['UE5', 'Mobile', 'Performance', 'Optimization'],
             created_at: new Date(Date.now() - 86400000).toISOString(),
             updated_at: new Date(Date.now() - 86400000).toISOString(),
             published: true
           },
           {
             id: '3',
-            title: 'Building Multiplayer Games with UE5',
-            excerpt: 'Step-by-step guide to implementing networking and multiplayer functionality.',
-            content: 'Full content here...',
+            title: 'Créer des animations procédurales avec Control Rig',
+            excerpt: 'Découvrez Control Rig pour créer des animations procédurales complexes : IK, contraintes et systèmes d\'animation temps réel.',
+            content: 'Tutorial Control Rig avancé...',
             featured_image: null,
-            tags: ['UE5', 'Multiplayer', 'Networking'],
+            tags: ['UE5', 'Animation', 'Control Rig', 'Procedural'],
             created_at: new Date(Date.now() - 172800000).toISOString(),
             updated_at: new Date(Date.now() - 172800000).toISOString(),
+            published: true
+          },
+          {
+            id: '4',
+            title: 'World Partition : Gérer des mondes ouverts massifs',
+            excerpt: 'Maîtrisez World Partition pour créer des mondes ouverts de plusieurs km² avec streaming automatique et collaboration d\'équipe.',
+            content: 'World Partition guide complet...',
+            featured_image: null,
+            tags: ['UE5', 'World Partition', 'Open World', 'Level Design'],
+            created_at: new Date(Date.now() - 259200000).toISOString(),
+            updated_at: new Date(Date.now() - 259200000).toISOString(),
+            published: true
+          },
+          {
+            id: '5',
+            title: 'MetaHumans et personnages photoréalistes',
+            excerpt: 'Guide pour intégrer MetaHuman Creator dans vos projets : création, customisation et animation de personnages ultra-réalistes.',
+            content: 'MetaHumans tutorial complet...',
+            featured_image: null,
+            tags: ['UE5', 'MetaHumans', 'Characters', 'Realism'],
+            created_at: new Date(Date.now() - 345600000).toISOString(),
+            updated_at: new Date(Date.now() - 345600000).toISOString(),
             published: true
           }
         ];
