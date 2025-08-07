@@ -238,7 +238,7 @@ async def delete_fab_plugin(plugin_id: str, current_user: dict = Depends(get_cur
 async def get_games():
     games = []
     async for game in db.games.find().sort("created_at", -1):
-        games.append(game)
+        games.append(clean_mongo_doc(game))
     return games
 
 @app.get("/api/games/{game_id}")
@@ -246,20 +246,20 @@ async def get_game(game_id: str):
     game = await db.games.find_one({"id": game_id})
     if not game:
         raise HTTPException(status_code=404, detail="Game not found")
-    return game
+    return clean_mongo_doc(game)
 
 @app.post("/api/games")
 async def create_game(game: Game, current_user: dict = Depends(get_current_user)):
     game_dict = game.dict()
     await db.games.insert_one(game_dict)
-    return game_dict
+    return clean_mongo_doc(game_dict)
 
 @app.put("/api/games/{game_id}")
 async def update_game(game_id: str, game: Game, current_user: dict = Depends(get_current_user)):
     game_dict = game.dict()
     game_dict["updated_at"] = datetime.utcnow()
     await db.games.update_one({"id": game_id}, {"$set": game_dict})
-    return game_dict
+    return clean_mongo_doc(game_dict)
 
 @app.delete("/api/games/{game_id}")
 async def delete_game(game_id: str, current_user: dict = Depends(get_current_user)):
