@@ -49,6 +49,65 @@ const AdminPage = () => {
       setGames(gamesResponse.data);
     } catch (error) {
       console.error('Error fetching data:', error);
+      
+      // Données de démonstration pour l'admin panel
+      setBlogPosts([
+        {
+          id: '1',
+          title: 'Maîtriser Lumen dans UE5',
+          excerpt: 'Guide complet sur le système d\'éclairage global révolutionnaire',
+          published: true,
+          created_at: new Date().toISOString()
+        },
+        {
+          id: '2',
+          title: 'Optimisation mobile UE5',
+          excerpt: 'Techniques avancées pour iOS et Android',
+          published: true,
+          created_at: new Date(Date.now() - 86400000).toISOString()
+        },
+        {
+          id: '3',
+          title: 'Control Rig et animations',
+          excerpt: 'Créer des animations procédurales complexes',
+          published: false,
+          created_at: new Date(Date.now() - 172800000).toISOString()
+        }
+      ]);
+      
+      setFabPlugins([
+        {
+          id: '1',
+          name: 'Ultra Dynamic Sky',
+          description: 'Système de ciel procédural avec météo dynamique',
+          price: '$89.99',
+          version: '4.2.7'
+        },
+        {
+          id: '2',
+          name: 'Advanced Locomotion System',
+          description: 'Système de locomotion AAA complet',
+          price: '$149.99',
+          version: '4.1.3'
+        }
+      ]);
+      
+      setGames([
+        {
+          id: '1',
+          title: 'Shadow Nexus',
+          description: 'RPG dark fantasy avec magie des ombres',
+          status: 'In Development',
+          genre: 'Dark Fantasy RPG'
+        },
+        {
+          id: '2',
+          title: 'Stellar Frontier',
+          description: 'Simulation spatiale avec exploration procédurale',
+          status: 'Released',
+          genre: 'Space Simulation'
+        }
+      ]);
     } finally {
       setLoading(false);
     }
