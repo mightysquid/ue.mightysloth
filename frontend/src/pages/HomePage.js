@@ -143,7 +143,19 @@ const HomePage = () => {
               animate={heroInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              <ThreeScene />
+              {/* <ThreeScene /> */}
+              <div className="three-scene-placeholder" style={{
+                height: '400px',
+                background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#448aff',
+                fontSize: '18px'
+              }}>
+                3D Scene (Temporarily Disabled)
+              </div>
             </motion.div>
           </div>
         </div>
