@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import ThreeScene from '../components/ThreeScene';
+// import ThreeScene from '../components/ThreeScene';
 import { 
   Code, 
   Gamepad2, 
