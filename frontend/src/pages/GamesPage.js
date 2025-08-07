@@ -9,7 +9,6 @@ import {
   Tag, 
   Search, 
   Filter,
-  ExternalLink,
   Eye,
   Clock,
   Trophy
