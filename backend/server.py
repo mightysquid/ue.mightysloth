@@ -136,7 +136,7 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
     user = await db.users.find_one({"username": username})
     if user is None:
         raise credentials_exception
-    return user
+    return clean_mongo_doc(user)
 
 # Routes
 @app.get("/")
