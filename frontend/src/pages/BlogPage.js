@@ -224,17 +224,6 @@ const BlogPage = () => {
       {/* Blog Posts Grid */}
       <section className="ue-section pt-0">
         <div className="ue-container">
-          {error && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="bg-yellow-900/20 border border-yellow-600/30 rounded-lg p-4 mb-8 text-center text-yellow-400"
-            >
-              <p>{error}</p>
-              <p className="text-sm mt-2">Showing demo content for now</p>
-            </motion.div>
-          )}
-
           {filteredPosts.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
