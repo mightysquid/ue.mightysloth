@@ -296,11 +296,36 @@ const HomePage = () => {
           </motion.div>
 
           <div className="ue-grid ue-grid-2 lg:grid-cols-4">
-            {features.map((feature, index) => (
+            {[
+              {
+                icon: <Gamepad2 size={48} />,
+                title: 'Game Development',
+                description: 'Creating immersive gaming experiences with Unreal Engine 5, from concept to completion.',
+                color: 'from-blue-500 to-purple-600'
+              },
+              {
+                icon: <Layers size={48} />,
+                title: '3D Asset Creation',
+                description: 'High-quality 3D models, textures, and environments optimized for real-time rendering.',
+                color: 'from-purple-500 to-pink-600'
+              },
+              {
+                icon: <Code size={48} />,
+                title: 'Plugin Development',
+                description: 'Custom Unreal Engine plugins and tools to enhance your development workflow.',
+                color: 'from-pink-500 to-red-600'
+              },
+              {
+                icon: <Download size={48} />,
+                title: 'FAB Marketplace',
+                description: 'Premium assets and plugins available on the Unreal Engine FAB marketplace.',
+                color: 'from-red-500 to-orange-600'
+              },
+            ].map((feature, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 50 }}
-                animate={featuresInView ? { opacity: 1, y: 0 } : {}}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 className="ue-card text-center group"
               >
