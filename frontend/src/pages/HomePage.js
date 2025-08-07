@@ -142,8 +142,13 @@ const HomePage = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={heroInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
+              className="flex items-center justify-center h-96 bg-gradient-to-r from-ue-deep-blue to-ue-accent-blue rounded-lg"
             >
-              <ThreeScene />
+              <div className="text-center text-white">
+                <div className="text-6xl mb-4">🎮</div>
+                <h3 className="text-2xl font-bold">UE5 Showcase</h3>
+                <p className="text-blue-200">3D Scene Loading...</p>
+              </div>
             </motion.div>
           </div>
         </div>
